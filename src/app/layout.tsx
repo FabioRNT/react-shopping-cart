@@ -9,7 +9,6 @@ export default function RootLayout({children}: { children: ReactNode }) {
         <html lang="en">
             <body>
                 <CartProvider>
-                    <Header />
                     <main>{children}</main>
                 </CartProvider>
             </body>

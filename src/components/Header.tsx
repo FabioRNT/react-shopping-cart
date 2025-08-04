@@ -1,8 +1,8 @@
 "use client";
 
-import React, { ChangeEvent } from "react";
+import { ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
-import useCart from "../hooks/useCart";
+import useCart from "@/hooks/useCart";
 
 interface HeaderProps {
     onSearch?: (search: string) => void;
