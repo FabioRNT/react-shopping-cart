@@ -1,7 +1,15 @@
+"use client";
+
+import ProductList from "@/components/ProductList";
+import { useState } from "react";
+
 export default function HomePage() {
-  return (
-      <main>
-        {/* Your main page content here */}
-      </main>
-  );
+    const [search, setSearch] = useState("");
+    return (
+        <>
+            <div className="py-8">
+                <ProductList search={search} />
+            </div>
+        </>
+    );
 }
