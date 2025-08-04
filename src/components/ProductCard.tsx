@@ -25,7 +25,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             className="... cursor-pointer"
             onClick={() => router.push(`/products/${product.id}`)}
         >
-            <div className="bg-white rounded-2xl shadow-md p-4 relative flex flex-col transition hover:scale-105 hover:shadow-lg">
+            <div className="bg-white rounded-2xl shadow-md p-4 relative flex flex-col transition hover:scale-105 hover:shadow-lg justify-between h-[470px]">
                 {/* Add to cart floating button */}
                 <button
                     className="absolute top-3 left-3 bg-white rounded-full border border-gray-300 shadow w-8 h-8 flex items-center justify-center z-10 hover:bg-gray-100 transition"
@@ -38,15 +38,16 @@ export default function ProductCard({ product }: ProductCardProps) {
                     <span className="text-2xl leading-4 text-gray-700">+</span>
                 </button>
                 {/* Product Image */}
-                <Image
-                    src={product.image}
-                    alt={product.title}
-                    width={300}
-                    height={180}
-                    className="w-full h-48 object-contain rounded-xl mb-4 bg-gray-50"
-                    style={{ maxHeight: "180px" }}
-                    priority // optional: for above-the-fold images
-                />
+                <div className="relative w-full h-48 mb-4 bg-gray-50 rounded-xl overflow-hidden">
+                    <Image
+                        src={product.image}
+                        alt={product.title}
+                        fill
+                        className="object-contain p-4 rounded-xl"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        priority={false}
+                    />
+                </div>
                 {/* Price tag */}
                 <div className="absolute top-40 right-0 transform -translate-y-1/2">
             <span className="bg-violet-700 text-white font-bold px-4 py-1 rounded-md text-lg shadow-lg">
